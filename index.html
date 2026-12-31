@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#110C08" />
+    <title>أمنية صغيرة — 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Realistic Warm Winter Clearing -->
+    <div class="scene" aria-hidden="true">
+      <div class="sky-base"></div>
+      <div class="candle-veil"></div>
+      <div class="stars"></div>
+
+      <!-- Distant misty evergreens -->
+      <svg class="forest-far" viewBox="0 0 1440 340" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="farPineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2b2117" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#130e0a" stop-opacity="0.98" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#farPineGrad)"
+          d="M0,290 L0,214 L28,242 L56,162 L86,228 L120,146 L154,222 L190,172 L226,234 L266,156 L304,224 L346,140 L386,220 L426,164 L464,230 L506,172 L546,238 L590,150 L632,224 L674,170 L716,240 L760,154 L802,226 L846,164 L890,236 L934,144 L976,220 L1020,170 L1062,236 L1106,150 L1150,226 L1192,166 L1234,236 L1278,148 L1320,222 L1364,168 L1404,236 L1440,194 L1440,290 Z"
+        />
+      </svg>
+
+      <!-- Closer flanking pines -->
+      <svg class="forest-near" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <path
+          fill="#0c0806"
+          d="M0,460 L0,160 L34,278 L72,98 L118,296 L164,148 L212,348 L260,196 L308,384 L356,250 L402,460 Z"
+        />
+        <path
+          fill="#0c0806"
+          d="M1440,460 L1440,146 L1396,272 L1352,88 L1302,290 L1256,162 L1206,344 L1160,208 L1112,390 L1070,276 L1032,460 Z"
+        />
+      </svg>
+
+      <!-- Soft out-of-focus foreground pine boughs framing the clearing -->
+      <svg class="bough bough-left" viewBox="0 0 340 230" preserveAspectRatio="none">
+        <path
+          fill="#080503"
+          d="M-10,-10 L235,-10 C218,26 176,46 132,48 C158,68 148,98 108,98 C132,118 110,146 68,140 C88,166 66,192 24,182 C40,204 20,222 -10,215 Z"
+        />
+      </svg>
+      <svg class="bough bough-right" viewBox="0 0 340 230" preserveAspectRatio="none">
+        <path
+          fill="#080503"
+          d="M350,-10 L105,-10 C122,26 164,46 208,48 C182,68 192,98 232,98 C208,118 230,146 272,140 C252,166 274,192 316,182 C300,204 320,222 350,215 Z"
+        />
+      </svg>
+
+      <div class="horizon-mist"></div>
+
+      <!-- Organic snow/bark ground plane -->
+      <div class="snow-ground">
+        <div class="snow-horizon-glow"></div>
+        <div class="snow-mound snow-mound-1"></div>
+        <div class="snow-mound snow-mound-2"></div>
+      </div>
+
+      <!-- Warm candle/honey light spilling across ground -->
+      <div class="ground-warm-spill"></div>
+
+      <canvas id="snow"></canvas>
+      <div class="vignette"></div>
+    </div>
+
+    <!-- Quiet looping ambient music -->
+    <audio id="bg-music" src="Music/MC.mp3" loop preload="auto"></audio>
+
+    <!-- Main Wishing Tree Stage -->
+    <main class="stage">
+      <section class="tree-scene" aria-label="شجرة الأمنيات">
+        <div class="tree-stage">
+          <div class="tree-halo" aria-hidden="true"></div>
+          <div class="tree-cast-shadow" aria-hidden="true"></div>
+          <div class="tree-contact-shadow" aria-hidden="true"></div>
+
+          <div class="tree-wrap" id="tree-wrap">
+            <img
+              class="tree-img"
+              id="tree-img"
+              src="Image/tree.png"
+              alt="شجرة أمنيات دافئة في ساحة شتوية هادئة"
+            />
+            <div class="tree-layer" id="tree-layer"></div>
+          </div>
+
+          <!-- Organic feathered snow drift wrapping tree base into ground -->
+          <svg class="tree-snow-drift" viewBox="0 0 420 90" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="driftCenter" cx="50%" cy="48%" r="54%">
+                <stop offset="0%" stop-color="#3c3025" stop-opacity="0.99" />
+                <stop offset="46%" stop-color="#2a2118" stop-opacity="0.94" />
+                <stop offset="82%" stop-color="#18120d" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#110c08" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="driftWarm" cx="50%" cy="32%" r="46%">
+                <stop offset="0%" stop-color="#f8c87e" stop-opacity="0.44" />
+                <stop offset="55%" stop-color="#d89852" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#d89852" stop-opacity="0" />
+              </radialGradient>
+              <filter id="driftBlur" x="-10%" y="-20%" width="120%" height="140%">
+                <feGaussianBlur stdDeviation="3.4" />
+              </filter>
+            </defs>
+            <ellipse cx="210" cy="50" rx="210" ry="34" fill="url(#driftCenter)" filter="url(#driftBlur)" />
+            <ellipse cx="210" cy="38" rx="156" ry="20" fill="url(#driftWarm)" filter="url(#driftBlur)" />
+          </svg>
+
+          <div class="tree-bottom-mist" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="tree-footer">
+        <p class="blessing-line">كلُّ عامٍ وأنتَ إلى ما تحبّ أقرب</p>
+        <div class="actions">
+          <button type="button" class="primary-btn" id="open-form-btn">
+            شنو امنيتك؟ اكتبها
+          </button>
+        </div>
+        <p class="date-line">2027 - 1 - 1 / Friday</p>
+      </section>
+    </main>
+
+    <!-- Discreet Sound Ornament (Tiny embossed detail blending into scene) -->
+    <button
+      type="button"
+      class="sound-secret"
+      id="sound-btn"
+      aria-label="الصوت"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.5l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" fill="currentColor" fill-opacity="0.22" />
+        <g class="sound-waves">
+          <path d="M18.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M21 6a8.5 8.5 0 0 1 0 12" />
+        </g>
+        <g class="sound-slash">
+          <line x1="17.5" y1="9.5" x2="21.5" y2="14.5" />
+        </g>
+      </svg>
+    </button>
+
+    <!-- Wish Form Modal (Paper / Notebook Card) -->
+    <div class="backdrop" id="form-backdrop" role="dialog" aria-modal="true" aria-labelledby="form-heading" aria-hidden="true">
+      <div class="sheet paper-sheet">
+        <button type="button" class="close-btn" id="close-form-btn" aria-label="إغلاق">×</button>
+        <h2 id="form-heading" class="sheet-title">شنو امنيتك لسنة 2027 ؟</h2>
+        <p class="sheet-subtitle" id="form-subtitle">
+          هاتِ ممّا تعتدّ به، وإن قلّ
+        </p>
+
+        <form id="wish-form" class="form" novalidate>
+          <label class="anon-row">
+            <input type="checkbox" id="anon-check" checked />
+            <span>بدون اسم</span>
+          </label>
+
+          <div class="name-field is-collapsed" id="name-field">
+            <input
+              type="text"
+              id="name-input"
+              class="input"
+              maxlength="40"
+              placeholder="اكتب اسمك"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="wish-field">
+            <label class="field-label" for="wish-input">امنيتك :</label>
+            <textarea
+              id="wish-input"
+              class="textarea"
+              maxlength="300"
+              placeholder="اكتب أمنيتك هنا..."
+              required
+            ></textarea>
+            <span class="counter" id="char-counter">0 / 300</span>
+          </div>
+
+          <div class="privacy-wrap">
+            <span class="field-label">شتريد امنيتك تكون</span>
+            <div class="privacy-row">
+              <button type="button" class="priv-btn" data-public="false">خاصة</button>
+              <button type="button" class="priv-btn is-active" data-public="true">على الشجرة</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" hidden></p>
+
+          <button type="submit" class="submit-btn" id="submit-btn">علّگها على الشجرة</button>
+          <button type="button" class="delete-btn" id="delete-btn" hidden>احذفها</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Wish Detail Modal (Paper Card) -->
+    <div class="backdrop" id="wish-backdrop" role="dialog" aria-modal="true" aria-labelledby="wish-heading" aria-hidden="true">
+      <div class="sheet paper-sheet sheet-center">
+        <button type="button" class="close-btn" id="close-wish-btn" aria-label="إغلاق">×</button>
+        <div class="wish-medallion" aria-hidden="true">
+          <img class="modal-rings" src="Image/rings.png" alt="" onerror="this.remove()" />
+        </div>
+        <div class="wish-scroll">
+          <p id="wish-heading" class="wish-quote"></p>
+          <p class="wish-author" id="wish-author"></p>
+        </div>
+        <div class="wish-actions" id="wish-owner-actions" hidden>
+          <button type="button" class="action-btn" id="modal-edit-btn">تعديل</button>
+          <button type="button" class="action-btn is-danger" id="modal-delete-btn">حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
